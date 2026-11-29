@@ -69,10 +69,6 @@ Desenvolvedor Front-End & criador de produtos digitais focado em **Next.js 16 (A
 </p>
 
 <p align="center">
-  <img src="./metrics.languages.svg" alt="GitHub Languages Metrics" />
-</p>
-
-<p align="center">
   <sub>Atualizado automaticamente a cada 6 horas via GitHub Actions (<code>.github/workflows/metrics.yml</code>).</sub>
 </p>
 
