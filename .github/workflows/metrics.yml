@@ -6,10 +6,13 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
       - master
     paths:
       - ".github/workflows/metrics.yml"
+
+concurrency:
+  group: profile-metrics
+  cancel-in-progress: false
 
 jobs:
   metrics:
@@ -22,6 +25,7 @@ jobs:
         with:
           token: ${{ secrets.METRICS_TOKEN != '' && secrets.METRICS_TOKEN || github.token }}
           user: Adilson2902
+          committer_branch: master
           filename: metrics.private.svg
           base: header, activity, metadata
           base_indepth: yes

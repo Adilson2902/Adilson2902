@@ -6,10 +6,10 @@
   <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=22&pause=1000&color=A78BFA&center=true&vCenter=true&width=640&lines=Engenheiro+Front-End+%7C+Next.js+16+%26+React+19;Interfaces+3D+com+Three.js+%26+WebGL;Criador+do+Toolspace+(%2B400+ferramentas)+%26+Aura+UI" alt="Adilson Adriano — Next.js, Three.js, Toolspace & Aura UI" />
 </p>
 
-[![Portfólio 3D](https://img.shields.io/badge/Portfólio_3D-adilson.toolspace.com.br-8b5cf6?style=for-the-badge&logo=cloudflare&logoColor=white)](https://adilson.toolspace.com.br/)
-[![Estúdio 3D](https://img.shields.io/badge/Estúdio_3D-Three.js_%26_WebGL-06b6d4?style=for-the-badge&logo=threedotjs&logoColor=white)](https://adilson.toolspace.com.br/#studio-3d)
+[![Portfólio 3D](https://img.shields.io/badge/Portf%C3%B3lio_3D-adilson.toolspace.com.br-8b5cf6?style=for-the-badge&logo=cloudflare&logoColor=white)](https://adilson.toolspace.com.br/)
+[![Estúdio 3D](https://img.shields.io/badge/Est%C3%BAdio_3D-Three.js_%26_WebGL-06b6d4?style=for-the-badge&logo=threedotjs&logoColor=white)](https://adilson.toolspace.com.br/#studio-3d)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Adilson_Adriano-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adilson-adriano-062018197)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Orçamento-10b981?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/5581982644557)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-Or%C3%A7amento-10b981?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/5581982644557)
 [![E-mail](https://img.shields.io/badge/Email-contato%40toolspace.com.br-ec4899?style=for-the-badge&logo=gmail&logoColor=white)](mailto:contato@toolspace.com.br)
 
 </div>
