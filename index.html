@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfólio · Adilson Adriano</title>
+  <meta name="description" content="Escolha um projeto, veja como testá-lo e abra o código no GitHub. Compare até três opções antes de decidir por onde começar.">
+  <style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#18211e;background:#f6f6f2}
+*{box-sizing:border-box}body{margin:0 auto;width:min(92%,1210px)}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+header,footer,.tools,nav,.search,.hero,.tag,header a,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:24px 0;font-weight:650;letter-spacing:-.03em}
+.logo{display:block;width:25px;height:25px;background:linear-gradient(-45deg,#164339 45%,transparent 45% 55%,#164339 55%);border-radius:50% 50% 50% 0}
+header a:last-child,footer{font-size:14px}
+.hero{padding:clamp(25px,5.5vw,72px);background:#123e34;color:#f6faf6;border-radius:23px;overflow:hidden;gap:16px}
+.hero p{margin:0;max-width:550px;color:#d6e7df;font-size:clamp(16px,1.5vw,20px)}
+.hero .eyebrow,.tag,#status{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
+.hero .eyebrow{color:#cced87}h1{margin:20px 0 18px;font-size:clamp(44px,7.5vw,106px);line-height:.98;letter-spacing:-.073em;font-weight:650}h1 span{color:#cff296}
+.poster{display:grid;grid-template-columns:1fr 1fr;flex:0 0 27%;aspect-ratio:1;transform:rotate(-10deg);gap:5px}
+.poster div:first-child{border-radius:100% 0 0;background:repeating-radial-gradient(circle at right bottom,#c1eda0 0 5%,transparent 5.5% 9%)}
+.poster div:nth-child(2){border-radius:0 100% 0 0;background:#fca77b}
+.poster div:nth-child(3){border-radius:50%;background:radial-gradient(circle,#123e34 25%,#a2d4f5 26%)}
+.poster div:last-child{border-radius:0 0 100% 0;background:repeating-linear-gradient(45deg,#d7ee88 0 8%,transparent 8% 13%)}
+.tools{padding:30px 0 12px;flex-wrap:wrap}nav{justify-content:flex-start;gap:6px;flex-wrap:wrap}
+button,input{color:inherit;font:inherit}nav button,.search{font-size:14px;font-weight:520;border-radius:24px;cursor:pointer;background:transparent;border:1px solid #cfd4cd;padding:11px 16px}
+nav button[aria-pressed=true]{background:#1b2925;color:white;border-color:#1b2925}
+nav button:hover{border-color:#18211e}.search{background:white;cursor:text;flex:1;max-width:275px;min-width:200px}
+input{border:none;background:transparent;min-width:0;width:100%;font-size:16px;outline:none}
+.search:focus-within,:focus-visible{outline:3px solid #3769cf;outline-offset:3px}
+#status{color:#536457;margin:12px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{display:flex;flex-direction:column;min-width:0;border:1px solid #dce1db;border-radius:18px;background:white;padding:24px;transition:transform .18s,border-color .18s}
+article:hover{transform:translateY(-3px);border-color:#94aca4}
+.tag{font-size:11px;color:#556560;justify-content:flex-start}.tag i{width:14px;height:14px;background:var(--accent);border:1px solid #142a2a20;border-radius:4px}
+h2{font-size:clamp(22px,2.25vw,30px);line-height:1.11;letter-spacing:-.05em;margin:22px 0 11px;overflow-wrap:anywhere}
+article p{font-size:15px;color:#465751;margin:0 0 24px;line-height:1.55}
+.links{margin-top:auto;font-size:14px}.links a:first-child{background:#edf2ec;padding:10px 13px;border-radius:10px;font-weight:650}
+.links a:first-child:hover{background:#dcebd3;text-decoration:none}.links a:last-child{color:#40554e}
+footer{margin:35px auto 20px;border-top:1px solid #d1d7d2}
+@media(max-width:920px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.poster{display:none}.hero{border-radius:16px}.hero .eyebrow{font-size:10px}.tools{padding-top:18px}.search{order:-1;max-width:none}nav button{padding:9px 12px;font-size:13px}header a{gap:6px}header{font-size:15px}article{padding:20px}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+
+:root{--signal:#123e34;--wash:#e2eee6;--highlight:#cff296;--subtle:#54665c}
+html{scroll-padding-top:22px}
+.hero{background:var(--signal)}
+.options,.actions,.switches,article aside,.panel-head,.trail,.meta-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.options,.panel-head,.meta-row{justify-content:space-between}
+.options{border-block:1px solid #d4ddd7;padding:13px 0}
+.actions{padding:10px 0}
+.actions button,.options select,.options button,.detailbtn,.pick,.path button,.meta-row button,dialog button,.reset,.progress button{border:1px solid #bfcfc4;background:#fff;color:var(--signal);font:600 14px/1.35 system-ui,sans-serif;border-radius:11px;min-height:42px;padding:8px 12px;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.options label{font-size:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:0}
+.options select{font-weight:500}
+.actions button:hover,.pick:hover,.options button:hover,dialog button:hover,article button:hover{background:var(--wash)}
+button[aria-pressed=true],.actions .highlight,nav button[aria-pressed=true]{background:var(--signal);color:#fff;border-color:var(--signal)}
+button[aria-pressed=true]:hover,.actions .highlight:hover{background:var(--signal);color:var(--highlight)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.progress{padding:14px 0 0;display:flex;gap:12px;font-size:14px;align-items:center;flex-wrap:wrap}
+progress{width:150px;accent-color:var(--signal);max-width:100%}
+article{border-top:3px solid var(--accent);overflow-wrap:anywhere}
+article aside{margin:12px 0 0;padding-top:14px;border-top:1px solid #e3e9e2;gap:6px}
+article aside button.pick,.meta-row button{font-size:13px;min-height:37px;padding:8px}
+.meta-row{gap:4px}
+.meta-row .tag{gap:7px;flex:1}
+.mark{color:var(--signal);background:var(--wash);padding:5px 9px;border-radius:50px;font-size:13px;display:inline-block;margin:6px 0;width:fit-content}
+.links{flex-wrap:wrap}
+.grid.list{grid-template-columns:minmax(0,1fr);gap:10px}
+.grid.list article{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:10px 22px;padding:16px}
+.grid.list h2{margin:0;font-size:22px;grid-row:2}
+.grid.list p{margin:0;grid-column:2;grid-row:1/3}
+.grid.list aside{margin:0;padding:0;border:0}
+.grid.list .links{margin:0}
+dialog{color:inherit;border:0;padding:clamp(16px,4vw,30px);border-radius:24px;width:min(830px,94vw);max-height:90vh;max-height:90dvh;overscroll-behavior:contain;background:#f6f6f2;box-shadow:0 12px 90px #1a2f2c38}
+dialog::backdrop{background:#101f20a6}
+.panel-head{border-bottom:1px solid #c5d7cc;padding-bottom:13px;margin-bottom:15px}
+.panel-head h2{margin:0}
+.trail{align-items:stretch;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.trail section,.empty{padding:19px;border-radius:15px;background:white;border:1px solid #dde5de;overflow-wrap:anywhere}
+.trail h3{margin:6px 0;font-size:21px;letter-spacing:-.035em}
+.trail a{text-decoration:underline;text-underline-offset:4px}
+.trail .actions{padding-bottom:0}
+.empty{grid-column:1/-1}
+.notice:empty{display:none}.notice{background:var(--wash);border-radius:12px;padding:12px;color:var(--signal)}
+.skip{position:absolute;top:-200px;left:4vw;z-index:10}.skip:focus{top:12px;padding:10px 16px;background:white;border-radius:12px}
+@media(max-width:700px){
+ .grid.list article{display:flex;align-items:stretch;gap:8px}
+ .grid.list article p{display:none}
+ .options{align-items:stretch}.options label{flex:1 1 150px}
+ .options select{width:100%}
+ header,footer{flex-wrap:wrap}
+ .progress{gap:8px}
+ .hero h1{font-size:clamp(32px,10vw,56px)}
+ .tools,.actions{gap:7px}
+}
+@media print{
+ .skip,.tools,.options,aside,button,dialog,.actions,.progress,.notice,.poster,header,footer{display:none!important}
+ .hero{background:white;color:#14241d;padding:0}
+ .hero p,.hero .eyebrow,.hero h1 span{color:#14241d}
+ .hero h1{font-size:30px;margin:5px 0}
+ .grid,.grid.list{display:block}
+ .grid article,.grid.list article{display:block;padding:9px;margin-bottom:8px;break-inside:avoid}
+ .grid h2,.grid.list h2{font-size:18px;margin:6px 0}
+ .grid article p,.grid.list article p{display:block;margin:0}
+ .links a:last-child{font-size:0}.links a:last-child::after{content:attr(href);font-size:10px}
+}
+
+.hero h1{overflow-wrap:anywhere}
+.hint{margin:0 0 14px;font-size:14px;color:#465751}
+.progress{padding:10px 0 2px}
+@media print{.hint{display:none}body:not([data-key=oficina]) .links a:last-child{display:none}body:not([data-key=oficina]) .links a:first-child::after{content:attr(href);font-size:10px;display:block}}
+
+:root{--signal:#192d55;--wash:#e7edff;--highlight:#ffd390}
+.hero .eyebrow,h1 span{color:var(--highlight)}
+.hero p{color:#ecf1fc}
+.logo{background:linear-gradient(-45deg,var(--signal) 45%,transparent 45% 55%,var(--signal) 55%)}
+.poster div:first-child{background:repeating-radial-gradient(circle at right bottom,var(--highlight) 0 5%,transparent 5.5% 9%)}
+.poster div:nth-child(2){background:#ac9af4}
+.poster div:nth-child(3){background:radial-gradient(circle,var(--signal) 25%,#a2d4f5 26%)}
+.poster div:last-child{background:repeating-linear-gradient(45deg,var(--highlight) 0 8%,transparent 8% 13%)}
+@media screen and (min-width:651px){.hero h1{font-size:clamp(45px,6.9vw,94px)}}
+@media print{.hero .eyebrow,h1 span,.hero p{color:var(--signal)}}
+  </style>
+</head>
+<body data-key="perfil">
+  <a class="skip" href="#catalogo">Pular para os projetos</a>
+  <header>
+    <a href="https://github.com/Adilson2902"><span class="logo" aria-hidden="true"></span> Adilson Adriano</a>
+    <a href="https://github.com/Adilson2902?tab=repositories">GitHub</a>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Repositórios públicos &nbsp; / &nbsp; 01—45</p>
+        <h1>Portfólio<span>.</span></h1>
+        <p>Escolha um projeto, veja como testá-lo e abra o código no GitHub. Compare até três opções antes de decidir por onde começar.</p>
+      </div>
+      <div class="poster" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+    </section>
+    <div class="tools" id="catalogo" tabindex="-1">
+      <nav aria-label="Categorias"></nav>
+      <label class="search"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Buscar projeto" aria-label="Buscar projeto"></label>
+    </div>
+    <div class="options">
+      <label>Tecnologia <select id="category"><option value="">Todas</option></select></label>
+      <label>Mostrar <select id="filter"><option value="">Todos os projetos</option><option value="saved">Salvos</option><option value="new">Ainda não abertos</option><option value="recent">Últimos acessos</option><option value="todo">A concluir</option><option value="done">Concluídos</option></select></label>
+      <label>Ordenar <select id="order"><option value="">Ordem original</option><option value="az">De A a Z</option><option value="topic">Por tecnologia</option></select></label>
+      <button id="compact">Lista compacta</button>
+    </div>
+    <div class="actions">
+      <button id="random" class="highlight">Me sugira um projeto</button>
+      <button id="compare" disabled>Comparar</button>
+      <button id="undo-compare" disabled>Limpar seleção</button>
+      <button id="reset">Limpar filtros</button>
+      <button id="export">Baixar CSV</button>
+      <button id="print">Imprimir</button>
+      <button id="erase">Apagar histórico</button>
+    </div>
+    <div class="progress">
+      <progress aria-label="Projetos concluídos" value="0" max="1"></progress>
+      <span id="meter"></span>
+    </div>
+    <p class="hint">Suas escolhas ficam neste navegador. Use / para buscar e Esc para limpar a busca ou fechar o roteiro.</p>
+    <p class="notice" role="status"></p>
+    <p id="status" role="status" tabindex="-1"></p>
+    <dialog aria-labelledby="panel-title"><div class="panel-head"><h2 id="panel-title"></h2><button id="close">Fechar ×</button></div><div class="trail"></div></dialog>
+    <noscript>Ative o JavaScript para usar a galeria ou consulte os projetos no GitHub.</noscript>
+    <div class="grid"></div>
+  </main>
+  <footer><a href="https://adilson.toolspace.com.br/">Portfólio de Adilson</a><a href="#">Voltar ao topo ↑</a></footer>
+<script>
+const catalog = [
+  {
+    "slug": "JsExercicio",
+    "title": "Oficina web",
+    "category": "JavaScript",
+    "group": "Web",
+    "description": "Experimente 25 projetos independentes com testes e código legível.",
+    "demo": "Filtre por design ou algoritmos, abra um exemplo e altere os dados.",
+    "source": "https://github.com/Adilson2902/JsExercicio",
+    "number": "01",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/JsExercicio/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "team-list-native",
+    "title": "Fecha o time",
+    "category": "React Native",
+    "group": "Mobile",
+    "description": "Distribua participantes entre equipes a partir do nível de cada um.",
+    "demo": "Compare as divisões com um número ímpar de jogadores.",
+    "source": "https://github.com/Adilson2902/team-list-native",
+    "number": "02",
+    "color": "#bf7bfb",
+    "zip": "https://github.com/Adilson2902/team-list-native/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "Dijkstra-grafos",
+    "title": "Rotas de menor custo",
+    "category": "Python",
+    "group": "Algoritmos",
+    "description": "Calcule caminhos em grafos com pesos não negativos.",
+    "demo": "Compare uma rota direta cara com duas conexões mais baratas.",
+    "source": "https://github.com/Adilson2902/Dijkstra-grafos",
+    "number": "03",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/Dijkstra-grafos/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "podcast-next-nlw",
+    "title": "Estúdio de podcasts",
+    "category": "Next.js",
+    "group": "Web",
+    "description": "Controle a reprodução de episódios e a ordem da fila.",
+    "demo": "Veja como a fila se comporta ao terminar um episódio.",
+    "source": "https://github.com/Adilson2902/podcast-next-nlw",
+    "number": "04",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/podcast-next-nlw/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "api-bot",
+    "title": "Chat com Watson",
+    "category": "Node.js",
+    "group": "Servidores",
+    "description": "Cliente de conversa e API que mantém as credenciais no servidor.",
+    "demo": "Observe as respostas de erro com o serviço desconfigurado.",
+    "source": "https://github.com/Adilson2902/api-bot",
+    "number": "05",
+    "color": "#40bca5",
+    "zip": "https://github.com/Adilson2902/api-bot/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "bikcraft-site-react",
+    "title": "Vitrine de bicicletas",
+    "category": "React",
+    "group": "Web",
+    "description": "Mostruário adaptável com opções para pedido de orçamento.",
+    "demo": "Compare o menu e os atalhos em larguras diferentes.",
+    "source": "https://github.com/Adilson2902/bikcraft-site-react",
+    "number": "06",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/bikcraft-site-react/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "AlgoritmoAvancado",
+    "title": "Estratégias de ordenação",
+    "category": "C++",
+    "group": "Algoritmos",
+    "description": "Compare operações de ordenação com entradas de tamanhos e ordens diferentes.",
+    "demo": "Teste uma lista já ordenada e outra invertida.",
+    "source": "https://github.com/Adilson2902/AlgoritmoAvancado",
+    "number": "07",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/AlgoritmoAvancado/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "alura-type-basic",
+    "title": "Negociações em TypeScript",
+    "category": "TypeScript",
+    "group": "Web",
+    "description": "Lance negociações com quantidade e valor unitário.",
+    "demo": "Confira a data local ao inserir uma negociação.",
+    "source": "https://github.com/Adilson2902/alura-type-basic",
+    "number": "08",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/alura-type-basic/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "alura-type-basic-2",
+    "title": "Negociações em MVC",
+    "category": "TypeScript",
+    "group": "Web",
+    "description": "Uma tabela separa apresentação e lógica de cálculo do volume.",
+    "demo": "Insira duas operações e confira a soma da sessão.",
+    "source": "https://github.com/Adilson2902/alura-type-basic-2",
+    "number": "09",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/alura-type-basic-2/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "angular-basic-alura",
+    "title": "Transferências simuladas",
+    "category": "Angular",
+    "group": "Web",
+    "description": "Formulário com prévia e extrato de exemplo.",
+    "demo": "Experimente abrir o extrato vazio e depois adicionar um item.",
+    "source": "https://github.com/Adilson2902/angular-basic-alura",
+    "number": "10",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/angular-basic-alura/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "api-agendamento-ts",
+    "title": "Agenda de clínicas",
+    "category": "TypeScript",
+    "group": "Servidores",
+    "description": "Organize horários por dia da semana e unidade.",
+    "demo": "Compare as grades de dias úteis e fins de semana.",
+    "source": "https://github.com/Adilson2902/api-agendamento-ts",
+    "number": "11",
+    "color": "#40bca5",
+    "zip": "https://github.com/Adilson2902/api-agendamento-ts/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "api-firebase",
+    "title": "Operações no Firebase",
+    "category": "TypeScript",
+    "group": "Servidores",
+    "description": "Exemplos de operações com registros e arquivos.",
+    "demo": "Examine como os controladores separam leitura e escrita.",
+    "source": "https://github.com/Adilson2902/api-firebase",
+    "number": "12",
+    "color": "#40bca5",
+    "zip": "https://github.com/Adilson2902/api-firebase/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "api-firebase-send-mail",
+    "title": "Envio de mensagens",
+    "category": "TypeScript",
+    "group": "Servidores",
+    "description": "Backend de envio de e-mail com separação entre rota e serviço.",
+    "demo": "Identifique os campos de uma mensagem sem enviar e-mails.",
+    "source": "https://github.com/Adilson2902/api-firebase-send-mail",
+    "number": "13",
+    "color": "#40bca5",
+    "zip": "https://github.com/Adilson2902/api-firebase-send-mail/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "api-people",
+    "title": "Cadastro de pessoas",
+    "category": "Java",
+    "group": "Servidores",
+    "description": "Valide dados de entrada e datas em cadastros.",
+    "demo": "Confira os testes com uma data que não existe no calendário.",
+    "source": "https://github.com/Adilson2902/api-people",
+    "number": "14",
+    "color": "#40bca5",
+    "zip": "https://github.com/Adilson2902/api-people/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "api-ts-vendas",
+    "title": "Base para uma API de vendas",
+    "category": "TypeScript",
+    "group": "Servidores",
+    "description": "Estrutura HTTP para iniciar uma aplicação de vendas.",
+    "demo": "Confira a separação entre rotas, erros e persistência.",
+    "source": "https://github.com/Adilson2902/api-ts-vendas",
+    "number": "15",
+    "color": "#40bca5",
+    "zip": "https://github.com/Adilson2902/api-ts-vendas/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "apliccation-movie-react-native",
+    "title": "Cartões de filmes",
+    "category": "React Native",
+    "group": "Mobile",
+    "description": "Exibição de filmes, favoritos e elenco em uma interface móvel.",
+    "demo": "Observe como o cartão funciona quando a imagem falha.",
+    "source": "https://github.com/Adilson2902/apliccation-movie-react-native",
+    "number": "16",
+    "color": "#bf7bfb",
+    "zip": "https://github.com/Adilson2902/apliccation-movie-react-native/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "AppFirebase",
+    "title": "Empresas e funcionários",
+    "category": "Android",
+    "group": "Mobile",
+    "description": "Percorra empresas, seus funcionários e as informações de um registro.",
+    "demo": "Acompanhe a navegação entre a listagem e os detalhes.",
+    "source": "https://github.com/Adilson2902/AppFirebase",
+    "number": "17",
+    "color": "#bf7bfb",
+    "zip": "https://github.com/Adilson2902/AppFirebase/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "Arquivos-comparable",
+    "title": "Produtos por arquivo",
+    "category": "Java",
+    "group": "Algoritmos",
+    "description": "Leia preços e descrições com validação por linha.",
+    "demo": "Teste um preço inválido no meio de um arquivo de amostra.",
+    "source": "https://github.com/Adilson2902/Arquivos-comparable",
+    "number": "18",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/Arquivos-comparable/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "arvore",
+    "title": "Árvore de busca",
+    "category": "C++",
+    "group": "Algoritmos",
+    "description": "Explore inserção e remoção em uma árvore binária.",
+    "demo": "Remova a raiz com dois filhos e verifique a ordem.",
+    "source": "https://github.com/Adilson2902/arvore",
+    "number": "19",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/arvore/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "bueno-beauty",
+    "title": "Catálogo de serviços",
+    "category": "React",
+    "group": "Web",
+    "description": "Seleção de serviços com busca, preços e subtotal.",
+    "demo": "Ordene por preço e altere as quantidades do carrinho.",
+    "source": "https://github.com/Adilson2902/bueno-beauty",
+    "number": "20",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/bueno-beauty/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "cssgridlayout",
+    "title": "Laboratório de layout",
+    "category": "CSS",
+    "group": "Web",
+    "description": "Explore alternativas de composição com Grid e Flexbox.",
+    "demo": "Reduza a largura do navegador e compare os exemplos.",
+    "source": "https://github.com/Adilson2902/cssgridlayout",
+    "number": "21",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/cssgridlayout/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "dao-jdbc",
+    "title": "Persistência com JDBC",
+    "category": "Java",
+    "group": "Servidores",
+    "description": "Estudo de ciclo de conexão e acesso a dados.",
+    "demo": "Reproduza a reabertura de uma conexão com o driver de teste.",
+    "source": "https://github.com/Adilson2902/dao-jdbc",
+    "number": "22",
+    "color": "#40bca5",
+    "zip": "https://github.com/Adilson2902/dao-jdbc/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "excessoes-java",
+    "title": "Reservas e exceções",
+    "category": "Java",
+    "group": "Algoritmos",
+    "description": "Valide intervalos de datas e regras de alteração de reservas.",
+    "demo": "Tente definir uma saída anterior à entrada.",
+    "source": "https://github.com/Adilson2902/excessoes-java",
+    "number": "23",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/excessoes-java/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "ignite-project-cms",
+    "title": "Leitor de artigos",
+    "category": "Next.js",
+    "group": "Web",
+    "description": "Navegue por artigos com paginação e previsão de leitura.",
+    "demo": "Verifique a transição entre a lista e um artigo.",
+    "source": "https://github.com/Adilson2902/ignite-project-cms",
+    "number": "24",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/ignite-project-cms/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "Interface",
+    "title": "Locação por período",
+    "category": "Java",
+    "group": "Algoritmos",
+    "description": "Estudo de cobrança pelo período de uma locação.",
+    "demo": "Compare uma hora exata com uma hora e um minuto.",
+    "source": "https://github.com/Adilson2902/Interface",
+    "number": "25",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/Interface/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "jetsimeetexample",
+    "title": "Sala de reunião",
+    "category": "React",
+    "group": "Web",
+    "description": "Interface para ingresso em salas Jitsi.",
+    "demo": "Explore o fluxo de saída e a limpeza da senha.",
+    "source": "https://github.com/Adilson2902/jetsimeetexample",
+    "number": "26",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/jetsimeetexample/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "js-tdd-course",
+    "title": "Fila de prioridade",
+    "category": "JavaScript",
+    "group": "Algoritmos",
+    "description": "Heap binário estável com testes de comportamento.",
+    "demo": "Adicione tarefas com a mesma prioridade e observe o desempate.",
+    "source": "https://github.com/Adilson2902/js-tdd-course",
+    "number": "27",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/js-tdd-course/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "MapJava",
+    "title": "Frequência de palavras",
+    "category": "Java",
+    "group": "Algoritmos",
+    "description": "Conte termos normalizados em um texto.",
+    "demo": "Compare letras maiúsculas e variações Unicode.",
+    "source": "https://github.com/Adilson2902/MapJava",
+    "number": "28",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/MapJava/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "MonitoriaFila",
+    "title": "Fila FIFO",
+    "category": "C++",
+    "group": "Algoritmos",
+    "description": "Exemplo de entrada e saída em ordem de chegada.",
+    "demo": "Retire todos os elementos e insira um novo.",
+    "source": "https://github.com/Adilson2902/MonitoriaFila",
+    "number": "29",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/MonitoriaFila/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "MonitoriaJava",
+    "title": "Notas por turma",
+    "category": "Java",
+    "group": "Algoritmos",
+    "description": "Organize notas e classifique resultados de estudantes.",
+    "demo": "Confira a validação de uma nota fora da faixa.",
+    "source": "https://github.com/Adilson2902/MonitoriaJava",
+    "number": "30",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/MonitoriaJava/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "netflix-clone",
+    "title": "Catálogo de streaming",
+    "category": "JavaScript",
+    "group": "Web",
+    "description": "Explore um catálogo com busca e favoritos salvos localmente.",
+    "demo": "Salve um item e recarregue a página.",
+    "source": "https://github.com/Adilson2902/netflix-clone",
+    "number": "31",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/netflix-clone/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "PaymanteInterface",
+    "title": "Parcelas contratuais",
+    "category": "Java",
+    "group": "Algoritmos",
+    "description": "Exemplo didático de geração de parcelas de um contrato.",
+    "demo": "Compare datas e valores das parcelas em um exemplo fictício.",
+    "source": "https://github.com/Adilson2902/PaymanteInterface",
+    "number": "32",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/PaymanteInterface/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "project-1-trilha-ignite-react",
+    "title": "Extrato de transações",
+    "category": "React",
+    "group": "Web",
+    "description": "Painel de entradas e saídas com filtros e saldo da seleção.",
+    "demo": "Combine busca textual com um filtro de categoria.",
+    "source": "https://github.com/Adilson2902/project-1-trilha-ignite-react",
+    "number": "33",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/project-1-trilha-ignite-react/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "project-back-java",
+    "title": "API de clientes",
+    "category": "Java",
+    "group": "Servidores",
+    "description": "Serviço de cadastro com validações de entrada.",
+    "demo": "Compare os testes com campos completos e incompletos.",
+    "source": "https://github.com/Adilson2902/project-back-java",
+    "number": "34",
+    "color": "#40bca5",
+    "zip": "https://github.com/Adilson2902/project-back-java/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "project-front-angular",
+    "title": "Formulário de clientes",
+    "category": "Angular",
+    "group": "Web",
+    "description": "Cadastro responsivo com controle de envio e mensagens de erro.",
+    "demo": "Teste campos obrigatórios antes de enviar.",
+    "source": "https://github.com/Adilson2902/project-front-angular",
+    "number": "35",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/project-front-angular/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "Quest-es-c",
+    "title": "Exercícios de console",
+    "category": "C++",
+    "group": "Algoritmos",
+    "description": "Coleção de problemas para praticar entradas, condições e cálculos.",
+    "demo": "Compare o resultado de casos mínimos com entradas típicas.",
+    "source": "https://github.com/Adilson2902/Quest-es-c",
+    "number": "36",
+    "color": "#e8a656",
+    "zip": "https://github.com/Adilson2902/Quest-es-c/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "SeniorTec-Experience-2023",
+    "title": "Leitor de notebooks",
+    "category": "JavaScript",
+    "group": "Dados",
+    "description": "Leia arquivos Jupyter sem executar o código das células.",
+    "demo": "Filtre texto e código em um notebook de amostra.",
+    "source": "https://github.com/Adilson2902/SeniorTec-Experience-2023",
+    "number": "37",
+    "color": "#f68baa",
+    "zip": "https://github.com/Adilson2902/SeniorTec-Experience-2023/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "sticky-parallax-header",
+    "title": "Abas com cabeçalho móvel",
+    "category": "React Native",
+    "group": "Mobile",
+    "description": "Navegue por abas com títulos repetidos e seleção acessível.",
+    "demo": "Observe a identificação da aba selecionada.",
+    "source": "https://github.com/Adilson2902/sticky-parallax-header",
+    "number": "38",
+    "color": "#bf7bfb",
+    "zip": "https://github.com/Adilson2902/sticky-parallax-header/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "to-do-native",
+    "title": "Tarefas no celular",
+    "category": "React Native",
+    "group": "Mobile",
+    "description": "Lista com identificadores estáveis após remoções.",
+    "demo": "Remova uma tarefa intermediária e crie uma nova.",
+    "source": "https://github.com/Adilson2902/to-do-native",
+    "number": "39",
+    "color": "#bf7bfb",
+    "zip": "https://github.com/Adilson2902/to-do-native/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "trilha-react-desafio-1",
+    "title": "Tarefas na web",
+    "category": "React",
+    "group": "Web",
+    "description": "Crie e filtre tarefas por estado de conclusão.",
+    "demo": "Adicione uma atividade com Enter e acompanhe o progresso.",
+    "source": "https://github.com/Adilson2902/trilha-react-desafio-1",
+    "number": "40",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/trilha-react-desafio-1/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "trilha-react-desafio-2",
+    "title": "Filmes por categoria",
+    "category": "React",
+    "group": "Web",
+    "description": "Busca de filmes com recuperação de falhas de consulta.",
+    "demo": "Alterne categorias antes de a primeira busca terminar.",
+    "source": "https://github.com/Adilson2902/trilha-react-desafio-2",
+    "number": "41",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/trilha-react-desafio-2/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "trilha-react-desafio-3",
+    "title": "Carrinho de compras",
+    "category": "React",
+    "group": "Web",
+    "description": "Revise quantidades e itens antes de finalizar o pedido local.",
+    "demo": "Remova o último produto e verifique o estado vazio.",
+    "source": "https://github.com/Adilson2902/trilha-react-desafio-3",
+    "number": "42",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/trilha-react-desafio-3/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "trilha-react-desafio-4",
+    "title": "Gestão de cardápio",
+    "category": "React",
+    "group": "Web",
+    "description": "Encontre pratos por nome ou ingredientes e revise edições.",
+    "demo": "Procure um ingrediente e cancele uma exclusão.",
+    "source": "https://github.com/Adilson2902/trilha-react-desafio-4",
+    "number": "43",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/trilha-react-desafio-4/archive/refs/heads/master.zip"
+  },
+  {
+    "slug": "trilha-react-nextjs",
+    "title": "Busca de artigos",
+    "category": "Next.js",
+    "group": "Web",
+    "description": "Interface de leitura e navegação adaptável.",
+    "demo": "Compare uma pesquisa com e sem resultados.",
+    "source": "https://github.com/Adilson2902/trilha-react-nextjs",
+    "number": "44",
+    "color": "#618fe3",
+    "zip": "https://github.com/Adilson2902/trilha-react-nextjs/archive/refs/heads/main.zip"
+  },
+  {
+    "slug": "Adilson2902",
+    "title": "Perfil de desenvolvimento",
+    "category": "Markdown",
+    "group": "Dados",
+    "description": "Índice do portfólio com projetos e links públicos.",
+    "demo": "Escolha uma tecnologia e siga o roteiro de demonstração.",
+    "source": "https://github.com/Adilson2902/Adilson2902",
+    "number": "45",
+    "color": "#f68baa",
+    "zip": "https://github.com/Adilson2902/Adilson2902/archive/refs/heads/master.zip"
+  }
+]
+'use strict'
+const $ = s => document.querySelector(s)
+const root = $('.grid'), nav=$('nav'), search=$('.search input'), count=$('#status')
+const dialog=$('dialog'), panel=$('.trail'), notice=$('.notice'), filter=$('#filter')
+const order=$('#order'), category=$('#category'), compact=$('#compact')
+const groups=['Todos',...new Set(catalog.map(x=>x.group))]
+const known=new Map(catalog.map(x=>[x.slug,x]))
+const storageKey=document.body.dataset.key + '.library.v1'
+const normalize=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+const words=s=>normalize(s).split(/\s+/).filter(Boolean)
+const beta=new Intl.Collator("pt-BR",{numeric:true,sensitivity:"base"})
+function node(type,label,cls){
+  const el=document.createElement(type)
+  if(label)el.textContent=label
+  if(cls)el.className=cls
+  return el
+}
+function action(label,fn,cls){
+  const el=node("button",label,cls)
+  el.type="button"
+  el.onclick=fn
+  return el
+}
+function anchor(label,url){
+  const a=node("a",label)
+  a.href=url
+  return a
+}
+const isLab=document.body.dataset.key==="oficina"
+const src=p=>p.source || 'https://github.com/Adilson2902/JsExercicio/tree/master/projects/'+p.slug
+const openPath=p=>isLab?'./projects/'+p.slug+'/index.html':p.source
+let prefs={}
+try { prefs=JSON.parse(localStorage.getItem(storageKey)||'{}')||{} } catch {}
+const ids=v=>Array.isArray(v)?[...new Set(v.filter(x=>known.has(x)))]:[]
+const saved=new Set(ids(prefs.saved)), visited=new Set(ids(prefs.visited)), done=new Set(ids(prefs.done))
+let recent=ids(prefs.recent).slice(0,10), compare=[], list=prefs.list===true
+let active='Todos', results=[], previous=null
+const say=message=>notice.textContent=message
+function save(){
+  try{localStorage.setItem(storageKey,JSON.stringify({saved:[...saved],visited:[...visited],done:[...done],recent,list}))}
+  catch{say('O navegador bloqueou o armazenamento. As escolhas valem durante esta visita.')}
+}
+function record(p){
+  visited.add(p.slug)
+  recent=[p.slug,...recent.filter(id=>id!==p.slug)].slice(0,10)
+  save()
+}
+function projectLink(p){
+  const a=anchor(isLab?'Abrir projeto →':'Ver repositório',openPath(p))
+  a.setAttribute('aria-label','Abrir '+p.title)
+  a.addEventListener('click',()=>record(p))
+  return a
+}
+function formatCSV(x){
+  const s=String(x)
+  return '"'+(/^[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"'
+}
+function download(name,mime,content){
+  const url=URL.createObjectURL(new Blob([content],{type:mime}))
+  const link=anchor('Arquivo',url)
+  link.download=name
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+function csv(){
+  const rows=[['Projeto','Grupo','Tema','Descrição','Código','Salvo','Concluído']]
+  for(const p of results)rows.push([p.title,p.group,p.category,p.description,src(p),saved.has(p.slug)?'sim':'não',done.has(p.slug)?'sim':'não'])
+  download('projetos.csv','text/csv;charset=utf-8','\uFEFF'+rows.map(r=>r.map(formatCSV).join(';')).join('\r\n'))
+}
+function toggle(set,id){if(set.has(id))set.delete(id);else set.add(id)}
+function press(el,val){el.setAttribute('aria-pressed',String(val));return el}
+function tile(p){
+  const card=node('article')
+  card.style.setProperty('--accent',p.color)
+  const meta=node('div','','meta-row'), tag=node('div','','tag')
+  tag.append(node('i'),node('span',p.number+' / '+p.category))
+  const h=node('h2')
+  const title=anchor(p.title,openPath(p))
+  title.onclick=()=>record(p)
+  h.append(title)
+  function control(what,label,checked,fn){
+    const key=what+'-'+p.slug
+    const el=press(action(label,()=>{
+      fn();save();render()
+      const next=document.getElementById(key)
+      if(next) next.focus({preventScroll:true})
+      else count.focus()
+    },'pick'),checked)
+    el.id=key
+    el.setAttribute('aria-label',label+' · '+p.title)
+    return el
+  }
+  meta.append(tag,control('star',saved.has(p.slug)?'★ Salvo':'☆ Salvar',saved.has(p.slug),()=>toggle(saved,p.slug)))
+  const links=node('div','','links')
+  links.append(projectLink(p),action('Ver roteiro',()=>detail([p],p.title),'detailbtn'))
+  const buttons=node('aside')
+  buttons.append(
+    control('finish',done.has(p.slug)?'✓ Concluído':'Concluir',done.has(p.slug),()=>toggle(done,p.slug)),
+    control('pick',compare.includes(p.slug)?'Na seleção':'Comparar',compare.includes(p.slug),()=>{
+      if(compare.includes(p.slug))compare=compare.filter(x=>x!==p.slug)
+      else if(compare.length===3)say('Compare até três projetos por vez. Remova um para incluir outro.')
+      else compare.push(p.slug)
+    })
+  )
+  const source=anchor('Código',src(p))
+  source.setAttribute('aria-label','Código de '+p.title)
+  if(!isLab){source.textContent='ZIP ↓';source.href=p.zip;source.setAttribute('aria-label','Baixar '+p.title)}
+  links.append(source)
+  card.append(meta,h,node('p',p.description),links,buttons)
+  return card
+}
+function detail(items,title){
+  panel.replaceChildren()
+  $('#panel-title').textContent=title
+  for(const p of items){
+    const card=node('section'),links=node('div','','actions')
+    card.append(node('span',p.group+' · '+p.category,'mark'),node('h3',p.title),node('p',p.description),node('strong','Experimente'),node('p',p.demo))
+    links.append(projectLink(p),anchor(isLab?'Testes':'Documentação',isLab?src(p).replace('/tree/master/', '/blob/master/')+'/test.cjs':src(p)+'#readme'))
+    card.append(links)
+    if(items.length===1){
+      const related=catalog.filter(x=>x.slug!==p.slug && x.group===p.group).sort((x,y)=>Number(y.category===p.category)-Number(x.category===p.category)).slice(0,3)
+      if(related.length){
+        card.append(node('h4','Para explorar depois'))
+        for(const option of related){
+          const line=node('div','','actions')
+          line.append(action(option.title,()=>{detail([option],option.title);$('#close').focus()}))
+          card.append(line)
+        }
+      }
+    }
+    panel.append(card)
+  }
+  if(!dialog.open){previous=document.activeElement;dialog.showModal()}
+  dialog.scrollTop=0
+}
+$('#close').onclick=()=>dialog.close()
+dialog.onclose=()=>{if(document.activeElement===document.body)previous?.focus({preventScroll:true})}
+for(const topic of [...new Set(catalog.map(p=>p.category))].sort(beta.compare)) category.add(new Option(topic,topic))
+for (const group of groups){
+  const button=action(group,()=>{active=group;render()})
+  button.dataset.group=group
+  nav.append(button)
+}
+function syncUrl(){
+  try{
+    const url=new URL(location.href)
+    for(const [key,val] of Object.entries({g:active==='Todos'?'':active,t:category.value,q:search.value.trim(),f:filter.value,o:order.value})){
+      if (val)url.searchParams.set(key,val)
+      else url.searchParams.delete(key)
+    }
+    history.replaceState(null,'',url)
+  }catch{}
+}
+function restore(){
+  const p=new URLSearchParams(location.search)
+  active=groups.includes(p.get('g'))?p.get('g'):'Todos'
+  search.value=(p.get('q')||'').slice(0,120)
+  for(const [el,key] of [[category,'t'],[filter,'f'],[order,'o']]){
+    el.value=[...el.options].some(o=>o.value===p.get(key))?p.get(key):''
+  }
+}
+function render(){
+  for (const b of nav.children)press(b,b.dataset.group===active)
+  const query=words(search.value)
+  const filters={saved:p=>saved.has(p.slug),new:p=>!visited.has(p.slug),done:p=>done.has(p.slug),todo:p=>!done.has(p.slug),recent:p=>recent.includes(p.slug)}
+  results=catalog.filter(p=>{
+    if(active!=='Todos'&&active!==p.group)return false
+    if(category.value&&p.category!==category.value)return false
+    if(filter.value&&!filters[filter.value](p))return false
+    const text=normalize([p.title,p.description,p.slug,p.category,p.group,p.demo].join(' '))
+    return query.every(word=>text.includes(word))
+  })
+  if(order.value==='az')results.sort((a,b)=>beta.compare(a.title,b.title))
+  else if(order.value==='topic')results.sort((a,b)=>beta.compare(a.category,b.category)||beta.compare(a.title,b.title))
+  else if(filter.value==='recent')results.sort((a,b)=>recent.indexOf(a.slug)-recent.indexOf(b.slug))
+  count.textContent=results.length+' de '+catalog.length+' projetos'
+  root.classList.toggle('list',list)
+  compact.textContent=list?'Mostrar cartões':'Lista compacta'
+  press(compact,list)
+  $('#compare').textContent='Comparar ('+compare.length+'/3)'
+  $('#compare').disabled=compare.length<2
+  $('#undo-compare').disabled=!compare.length
+  $('#random').disabled=$('#export').disabled=results.length===0
+  const bar=$('progress')
+  bar.max=catalog.length
+  bar.value=done.size
+  $('#meter').textContent=done.size+' concluídos · '+saved.size+' salvos'
+  root.replaceChildren(...results.map(tile))
+  if(!results.length){
+    const empty=node('div','','empty')
+    empty.append(node('h3','Nenhum projeto neste recorte'),node('p','Tente outra busca ou volte à coleção inteira.'),action('Mostrar todos',reset,'reset'))
+    root.append(empty)
+  }
+  syncUrl()
+}
+function reset(){search.value='';active='Todos';category.value=filter.value=order.value='';render();search.focus()}
+search.maxLength=120
+search.oninput=render
+category.onchange=filter.onchange=order.onchange=render
+compact.onclick=()=>{list=!list;save();render()}
+$('#reset').onclick=reset
+$('#compare').onclick=()=>detail(compare.map(id=>known.get(id)),'Lado a lado')
+$('#undo-compare').onclick=()=>{compare=[];say('Seleção limpa.');render()}
+$('#export').onclick=csv
+$('#print').onclick=()=>window.print()
+$('#random').onclick=()=>{
+ const open=results.filter(p=>!done.has(p.slug))
+ const pool=open.length?open:results
+ if(pool.length)detail([pool[Math.floor(Math.random()*pool.length)]],'Sugestão para agora')
+}
+$('#erase').onclick=()=>{
+ if(!confirm('Apagar os itens recentes e as visitas? Projetos salvos e concluídos serão mantidos.'))return
+ recent=[];visited.clear();save();render();say('Histórico local apagado.')
+}
+document.addEventListener('keydown',event=>{
+  if(dialog.open||event.ctrlKey||event.metaKey||event.altKey||event.isComposing)return
+  if(event.key==='/'&&!event.target.matches('textarea,input,select,[contenteditable]')){event.preventDefault();search.focus();search.select()}
+  if(event.key==='Escape'&&event.target===search){event.preventDefault();search.value='';render()}
+})
+window.addEventListener('pageshow',event=>{if(event.persisted)render()})
+restore()
+render()
+
+</script>
+</body>
+</html>
