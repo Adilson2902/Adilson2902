@@ -143,7 +143,7 @@ dialog::backdrop{background:#101f20a6}
     </div>
     <div class="options">
       <label>Tecnologia <select id="category"><option value="">Todas</option></select></label>
-      <label>Mostrar <select id="filter"><option value="">Todos os projetos</option><option value="saved">Salvos</option><option value="new">Ainda não abertos</option><option value="recent">Últimos acessos</option><option value="todo">A concluir</option><option value="done">Concluídos</option></select></label>
+      <label>Mostrar <select id="filter"><option value="">Todos os projetos</option><option value="saved">Salvos</option><option value="pending">Salvos a concluir</option><option value="new">Ainda não abertos</option><option value="recent">Últimos acessos</option><option value="todo">A concluir</option><option value="done">Concluídos</option></select></label>
       <label>Ordenar <select id="order"><option value="">Ordem original</option><option value="az">De A a Z</option><option value="topic">Por tecnologia</option></select></label>
       <button id="compact">Lista compacta</button>
     </div>
@@ -152,6 +152,9 @@ dialog::backdrop{background:#101f20a6}
       <button id="compare" disabled>Comparar</button>
       <button id="undo-compare" disabled>Limpar seleção</button>
       <button id="reset">Limpar filtros</button>
+      <button id="backup">Baixar progresso</button>
+      <button id="recover">Importar progresso</button>
+      <input id="restore-file" type="file" accept=".json,application/json" hidden>
       <button id="export">Baixar CSV</button>
       <button id="print">Imprimir</button>
       <button id="erase">Apagar histórico</button>
@@ -160,7 +163,7 @@ dialog::backdrop{background:#101f20a6}
       <progress aria-label="Projetos concluídos" value="0" max="1"></progress>
       <span id="meter"></span>
     </div>
-    <p class="hint">Suas escolhas ficam neste navegador. Use / para buscar e Esc para limpar a busca ou fechar o roteiro.</p>
+    <p class="hint">Leve os salvos e concluídos para outro navegador com uma cópia JSON. Use / para buscar e Esc para limpar a busca ou fechar o roteiro.</p>
     <p class="notice" role="status"></p>
     <p id="status" role="status" tabindex="-1"></p>
     <dialog aria-labelledby="panel-title"><div class="panel-head"><h2 id="panel-title"></h2><button id="close">Fechar ×</button></div><div class="trail"></div></dialog>
@@ -875,7 +878,7 @@ function restore(){
 function render(){
   for (const b of nav.children)press(b,b.dataset.group===active)
   const query=words(search.value)
-  const filters={saved:p=>saved.has(p.slug),new:p=>!visited.has(p.slug),done:p=>done.has(p.slug),todo:p=>!done.has(p.slug),recent:p=>recent.includes(p.slug)}
+  const filters={pending:p=>saved.has(p.slug)&&!done.has(p.slug),saved:p=>saved.has(p.slug),new:p=>!visited.has(p.slug),done:p=>done.has(p.slug),todo:p=>!done.has(p.slug),recent:p=>recent.includes(p.slug)}
   results=catalog.filter(p=>{
     if(active!=='Todos'&&active!==p.group)return false
     if(category.value&&p.category!==category.value)return false
@@ -914,6 +917,42 @@ compact.onclick=()=>{list=!list;save();render()}
 $('#reset').onclick=reset
 $('#compare').onclick=()=>detail(compare.map(id=>known.get(id)),'Lado a lado')
 $('#undo-compare').onclick=()=>{compare=[];say('Seleção limpa.');render()}
+// A Oficina e a coleção de repositórios têm identificadores diferentes.
+const collection=isLab?'oficina':'repositorios'
+$('#backup').onclick=()=>{
+  const data={collection,version:1,saved:[...saved],done:[...done]}
+  download('progresso-'+collection+'.json','application/json',JSON.stringify(data,null,2))
+  say('Cópia criada com os salvos e concluídos de toda a coleção. O histórico fica de fora.')
+}
+const restoreFile=$('#restore-file')
+$('#recover').onclick=()=>restoreFile.click()
+restoreFile.onchange=async()=>{
+  const file=restoreFile.files[0]
+  restoreFile.value=''
+  if(!file)return
+  $('#recover').disabled=true
+  try{
+    if(file.size>65536)throw Error()
+    const data=JSON.parse(await file.text())
+    const valid=values=>Array.isArray(values)&&values.every(value=>known.has(value))
+    if(data?.collection!==collection || data.version!==1 || !valid(data.saved) || !valid(data.done))
+      throw Error()
+    const newSaved=ids(data.saved).filter(id=>!saved.has(id))
+    const newDone=ids(data.done).filter(id=>!done.has(id))
+    if(!newSaved.length&&!newDone.length){say('O progresso já está em dia.');return}
+    if(!confirm('Adicionar ao progresso local? Salvos novos: '+newSaved.length+
+      '. Concluídos novos: '+newDone.length+'. Nenhuma marcação atual será removida.'))return
+    newSaved.forEach(id=>saved.add(id))
+    newDone.forEach(id=>done.add(id))
+    say('Progresso combinado com as marcações deste navegador.')
+    save()
+    render()
+  }catch{
+    say('Arquivo inválido. Use uma cópia de progresso desta coleção, em JSON, com até 64 KiB.')
+  }finally{
+    $('#recover').disabled=false
+  }
+}
 $('#export').onclick=csv
 $('#print').onclick=()=>window.print()
 $('#random').onclick=()=>{
